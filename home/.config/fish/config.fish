@@ -4,6 +4,8 @@ if status is-interactive
     # Prompt, smarter cd
     starship init fish | source
     zoxide init fish --cmd cd | source   # `cd foo` now jumps by frecency; `cdi` for interactive
+    alias z __zoxide_z                   # keep `z` / `zi` working alongside `cd` / `cdi`
+    alias zi __zoxide_zi
     fzf --fish | source                  # Ctrl+R history, Ctrl+T files, Alt+C dirs
 
     # fzf: use fd, preview with bat/eza
