@@ -1,0 +1,13 @@
+# Lightshot-style shortcuts. Used by ~/.local/bin/qa-shot (upload is handled by the wrapper).
+[general]
+fullscreen = true
+initial-tool = "arrow"
+early-exit = ["copy"]   # Ctrl+C copies, then closes
+copy-command = "wl-copy"
+# Enter / Ctrl+D: save to the output file and exit (qa-shot then uploads it)
+actions-on-enter = ["save-to-file", "exit"]
+actions-on-escape = ["exit"]
+
+[keybinds]
+"<Control>d" = "run-actions-on-enter"   # upload (wrapper uploads after exit)
+"<Control>s" = "save-to-file-as"        # save dialog, like Lightshot

@@ -1,0 +1,114 @@
+# Starship prompt. Uses ANSI color names so it follows the terminal/Omarchy theme.
+# Layout: two lines, context on top, a clean input line below.
+#
+#   ~/code/app  main ⇡1 !2 ?1                     v22.1  🐍 3.13  took 4s
+#   ❯
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 500
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$fill\
+$nodejs\
+$python\
+$rust\
+$golang\
+$docker_context\
+$cmd_duration\
+$line_break\
+$character"""
+
+[fill]
+symbol = " "
+
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[username]
+format = "[$user]($style)@"
+style_user = "dimmed white"
+style_root = "bold red"
+show_always = false
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style) "
+style = "bold yellow"
+
+[directory]
+style = "bold blue"
+read_only = " 󰌾"
+read_only_style = "red"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+repo_root_style = "bold cyan"
+repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+before_repo_root_style = "blue"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "italic purple"
+
+[git_state]
+format = "[($state $progress_current/$progress_total)]($style) "
+style = "bold yellow"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style))"
+style = "yellow"
+conflicted = "[=$count ](bold red)"
+ahead = "[⇡$count ](green)"
+behind = "[⇣$count ](red)"
+diverged = "[⇕⇡$ahead_count⇣$behind_count ](bold yellow)"
+untracked = "[?$count ](cyan)"
+stashed = "[\\$$count ](dimmed white)"
+modified = "[!$count ](yellow)"
+staged = "[+$count ](green)"
+renamed = "[»$count ](blue)"
+deleted = "[✘$count ](red)"
+up_to_date = ""
+
+[cmd_duration]
+min_time = 3000
+format = "[took $duration]($style) "
+style = "dimmed yellow"
+
+[nodejs]
+symbol = " "
+format = "[$symbol$version]($style) "
+style = "green"
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+
+[python]
+symbol = " "
+format = '[$symbol$version( \($virtualenv\))]($style) '
+style = "yellow"
+
+[rust]
+symbol = " "
+format = "[$symbol$version]($style) "
+style = "red"
+
+[golang]
+symbol = " "
+format = "[$symbol$version]($style) "
+style = "cyan"
+
+[docker_context]
+symbol = " "
+format = "[$symbol$context]($style) "
+style = "blue"
+only_with_files = true

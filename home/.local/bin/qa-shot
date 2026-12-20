@@ -1,0 +1,31 @@
+#!/bin/bash
+# Region screenshot -> Satty annotation -> save -> optional upload.
+# In Satty: Ctrl+D = upload + copy URL, Ctrl+S = save as, Ctrl+C = copy, Esc = cancel
+set -euo pipefail
+CONF="$HOME/.config/qa-shot/env"; [[ -f $CONF ]] && source "$CONF"
+DIR="${QA_SHOT_DIR:-$HOME/Pictures/qa}"; mkdir -p "$DIR"
+OUT="$DIR/qa-$(date +%Y%m%d-%H%M%S).png"
+
+region=$(slurp -d) || exit 0
+grim -g "$region" - | satty --filename - --output-filename "$OUT" || true
+[[ -f $OUT ]] || exit 0   # Esc / Ctrl+C / Ctrl+S only: nothing to upload
+
+notify() { notify-send "QA shot" "$1"; }
+
+case "${UPLOAD_BACKEND:-none}" in
+  jira)  # needs JIRA_URL, JIRA_USER, JIRA_TOKEN, JIRA_ISSUE (or pass issue key via QA_ISSUE)
+    issue="${QA_ISSUE:-$(printf '' | wofi --dmenu -p 'Jira issue key' 2>/dev/null || true)}"
+    [[ -n $issue ]] || { notify "No issue key"; exit 1; }
+    curl -fsS -u "$JIRA_USER:$JIRA_TOKEN" -H "X-Atlassian-Token: no-check" \
+      -F "file=@$OUT" "$JIRA_URL/rest/api/3/issue/$issue/attachments" >/dev/null
+    url="$JIRA_URL/browse/$issue"; ;;
+  imgur) # needs IMGUR_CLIENT_ID
+    url=$(curl -fsS -H "Authorization: Client-ID $IMGUR_CLIENT_ID" -F "image=@$OUT" \
+      https://api.imgur.com/3/image | jq -r .data.link); ;;
+  http)  # generic: UPLOAD_URL, optional UPLOAD_HEADER ("Authorization: ..."), UPLOAD_FIELD (default file), UPLOAD_JQ (default .url)
+    args=(); [[ -n ${UPLOAD_HEADER:-} ]] && args+=(-H "$UPLOAD_HEADER")
+    url=$(curl -fsS "${args[@]}" -F "${UPLOAD_FIELD:-file}=@$OUT" "$UPLOAD_URL" | jq -r "${UPLOAD_JQ:-.url}"); ;;
+  *) notify "Saved, but no UPLOAD_BACKEND set in $CONF"; exit 1 ;;
+esac
+printf %s "$url" | wl-copy
+notify "Uploaded: $url (copied)"
