@@ -15,3 +15,7 @@ omarchy default terminal "$TERMINAL"
 omarchy default editor "$EDITOR_APP"
 xdg-settings set default-web-browser helium.desktop 2>/dev/null || true
 omarchy restart shell
+
+# Neovim follows the Omarchy theme: `omarchy theme set` writes this file, LazyVim loads it as a plugin spec.
+mkdir -p "$HOME/.config/nvim/lua/plugins"
+ln -sfn "$HOME/.local/state/omarchy/current/theme/neovim.lua" "$HOME/.config/nvim/lua/plugins/theme.lua"
