@@ -10,7 +10,6 @@ on every machine: no profiles to pick, no questions asked.
 | **Look** | Omarchy's Starship theme, Papercraft icons, JetBrainsMono Nerd Font, tight gaps, no animations |
 | **Terminal** | kitty running fish, with the Starship prompt, zoxide, fzf, eza, bat and ripgrep |
 | **Editor** | Neovim with the stock [LazyVim starter](https://github.com/LazyVim/starter); only its colors follow the Omarchy theme |
-| **Multiplexer** | tmux with `Ctrl+Space` as prefix |
 | **Browser** | Helium |
 | **Bar** | Customized menu, workspaces and power widgets (`fahmi.*` plugins) |
 | **Screenshots** | Lightshot-style: select, annotate, upload, paste the link |
@@ -33,7 +32,7 @@ cd ~/.dotfiles
 **Before you run it:**
 
 - Read `packages/common.txt` and delete what you don't want. It is my full app list, including personal picks
-  such as Bitwarden, Docker and Superwhisper.
+  such as Bitwarden, Docker and LocalSend.
 - Without `--packages`, install at least `kitty fish starship zoxide fzf fd eza bat ripgrep satty` yourself.
 - Files that are already there are renamed to `<file>.pre-dotfiles`. To undo one, delete the symlink and
   rename the backup back.
