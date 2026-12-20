@@ -1,42 +1,97 @@
-# omakase — an opinionated Omarchy setup
+# Omarchy, omakase
 
-One chef's choice, same on every machine: Hyprland on [Omarchy](https://omarchy.org) with kitty, fish +
-Starship, nvim, tmux, the Starship theme, custom shell plugins (menu, workspaces, power) and a Lightshot-style
-QA screenshot flow. No options to pick, no questions asked.
+My opinionated setup on top of [Omarchy](https://omarchy.org) (Arch + Hyprland). One chef's choice, the same
+on every machine: no profiles to pick, no questions asked.
+
+## What you get
+
+| | |
+|---|---|
+| **Look** | Omarchy's Starship theme, Papercraft icons, JetBrainsMono Nerd Font, tight gaps, no animations |
+| **Terminal** | kitty running fish, with the Starship prompt, zoxide, fzf, eza, bat and ripgrep |
+| **Editor** | Neovim with the stock [LazyVim starter](https://github.com/LazyVim/starter); only its colors follow the Omarchy theme |
+| **Multiplexer** | tmux with `Ctrl+Space` as prefix |
+| **Browser** | Helium |
+| **Bar** | Customized menu, workspaces and power widgets (`fahmi.*` plugins) |
+| **Screenshots** | Lightshot-style: select, annotate, upload, paste the link |
 
 ## Install
-```
-git clone <repo> ~/.dotfiles && cd ~/.dotfiles
+
+You need a working Omarchy install first. This is not a standalone distro.
+
+```bash
+git clone https://github.com/fahmiauliarahman/omarchy.git ~/.dotfiles
+cd ~/.dotfiles
 ./install.sh --packages
 ```
-Existing files are moved to `*.pre-dotfiles` first, so nothing is lost. Drop `--packages` to skip app installs,
-`--no-apply` to skip theme/font/default-app changes.
+
+| Flag | Effect |
+|---|---|
+| `--packages` | Also install everything in `packages/common.txt` with yay |
+| `--no-apply` | Only link files; skip theme, font, icons, default apps and the Neovim theme link |
+
+**Before you run it:**
+
+- Read `packages/common.txt` and delete what you don't want. It is my full app list, including personal picks
+  such as Bitwarden, Docker and Superwhisper.
+- Without `--packages`, install at least `kitty fish starship zoxide fzf fd eza bat ripgrep satty` yourself.
+- Files that are already there are renamed to `<file>.pre-dotfiles`. To undo one, delete the symlink and
+  rename the backup back.
+- Keep the clone where it is. Your config files become symlinks into it.
+
+Then set your own git identity:
+
+```bash
+git config -f ~/.config/git/user.config user.name "Your Name"
+git config -f ~/.config/git/user.config user.email "you@example.com"
+```
+
+## Screenshots
+
+`Super+Shift+9` selects an area and opens it in [Satty](https://github.com/Satty-org/Satty). This replaces
+Omarchy's "move window to workspace 9".
+
+| Key | Action |
+|---|---|
+| `Ctrl+D` or `Enter` | Save to `~/Pictures/qa/`, upload, copy the link |
+| `Ctrl+S` | Save as |
+| `Ctrl+C` | Copy the image and close |
+| `Esc` | Cancel |
+
+Uploading is off until you create `~/.config/qa-shot/env`. Keep it private (`chmod 600`) and out of git:
+
+```bash
+UPLOAD_BACKEND=imgur
+IMGUR_CLIENT_ID=your_client_id   # https://api.imgur.com/oauth2/addclient, "anonymous usage"
+```
+
+| Backend | Settings |
+|---|---|
+| `imgur` | `IMGUR_CLIENT_ID` |
+| `jira` | `JIRA_URL`, `JIRA_USER`, `JIRA_TOKEN`; asks for the issue key with `wofi` (install it separately) |
+| `http` | `UPLOAD_URL`, optional `UPLOAD_HEADER`, `UPLOAD_FIELD`, `UPLOAD_JQ` |
+
+Anyone with an Imgur link can open it, so don't upload sensitive screenshots there.
 
 ## Layout
-```
-home/                  linked into $HOME (fish, starship, kitty, nvim, tmux, git, hypr/*.lua, satty,
-                       omarchy shell.json + fahmi.* plugins, .local/bin/qa-shot, ...)
-packages/common.txt    apps for every machine
-apply-omarchy.sh       state outside ~/.config: theme, font, icons, default apps
-install.sh             all of the above
-```
-Nothing is machine-specific: monitors are set from Omarchy's monitor panel (`monitors.lua` is not synced).
 
-## QA screenshots (Lightshot-style)
-`Super+Shift+9` selects an area and opens [Satty](https://github.com/Satty-org/Satty):
-`Ctrl+D` uploads and copies the URL, `Ctrl+S` saves as, `Ctrl+C` copies and closes, `Esc` cancels.
-Upload is configured in `~/.config/qa-shot/env` (not in this repo, it holds your tokens):
 ```
-UPLOAD_BACKEND=imgur     # or jira / http
-IMGUR_CLIENT_ID=...      # https://api.imgur.com/oauth2/addclient (anonymous)
+home/                 mirrors $HOME; every file is symlinked into place
+packages/common.txt   packages installed by --packages
+apply-omarchy.sh      theme, font, icons, default apps
+install.sh            runs all of it
 ```
-Imgur links are public to anyone with the URL; use `jira` for anything sensitive.
-Note it takes over `Super+Shift+9` (Omarchy's "move window to workspace 9").
 
-## Day to day
-Files in `~/.config` are symlinks into this repo: edit normally, then commit and push; `git pull` elsewhere.
-When you change theme/font/icons/default apps, update `apply-omarchy.sh`.
+## Make it yours
 
-## Not synced
-Monitor layout, browser profiles and passwords, fish universal variables, git identity (put it in
-`~/.config/git/user.config`), upload tokens, generated theme files, `~/.local/state/omarchy`.
+Fork it, then edit files in `~/.config` as usual: they are symlinks, so changes show up in `git status`.
+Change the theme, font, icons or default apps at the top of `apply-omarchy.sh`. After adding a new file under
+`home/`, run `./install.sh` again to link it.
+
+Not included: monitor layout, git identity, upload tokens, browser profiles and fish universal variables.
+
+## Credits
+
+Built on [Omarchy](https://omarchy.org); the `fahmi.*` bar plugins are modified copies of its own.
+Neovim config from [LazyVim](https://github.com/LazyVim/starter) (Apache 2.0, see `home/.config/nvim/LICENSE`).
+Everything else is [MIT](LICENSE).
