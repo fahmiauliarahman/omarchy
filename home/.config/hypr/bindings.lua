@@ -29,3 +29,8 @@
 -- QA screenshots (Lightshot-style): Super+Shift+9 selects an area and opens Satty.
 -- In Satty: Ctrl+D upload + copy URL, Ctrl+S save as, Ctrl+C copy. Replaces "move window to workspace 9".
 o.rebind("SUPER + SHIFT + code:18", "QA screenshot (area, annotate, upload)", "qa-shot")
+
+-- Rex replaces Herdr: Super+Ctrl+K opens the Rex docs instead of the Herdr keybindings.
+o.rebind("SUPER + CTRL + K", "Rex docs", "omarchy-launch-webapp 'https://www.superlogical.com/rex/docs/'")
+o.rebind("SUPER + CTRL + RETURN", "Rex (Little Arms)", { launch = "little-arms" })
+hl.unbind("SUPER + ALT + RETURN") -- tmux, not installed

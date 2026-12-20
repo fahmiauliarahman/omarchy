@@ -10,6 +10,7 @@ on every machine: no profiles to pick, no questions asked.
 | **Look** | Omarchy's Starship theme, Papercraft icons, JetBrainsMono Nerd Font, tight gaps, no animations |
 | **Terminal** | kitty running fish, with the Starship prompt, zoxide, fzf, eza, bat and ripgrep |
 | **Editor** | Neovim with the stock [LazyVim starter](https://github.com/LazyVim/starter); only its colors follow the Omarchy theme |
+| **Multiplexer** | [Rex](https://www.superlogical.com/rex), with [Little Arms](https://github.com/ryanrhughes/little-arms) as the desktop app |
 | **Browser** | Helium |
 | **Bar** | Customized menu, workspaces and power widgets (`fahmi.*` plugins) |
 | **Screenshots** | Lightshot-style: select, annotate, upload, paste the link |
@@ -37,6 +38,17 @@ cd ~/.dotfiles
 - Files that are already there are renamed to `<file>.pre-dotfiles`. To undo one, delete the symlink and
   rename the backup back.
 - Keep the clone where it is. Your config files become symlinks into it.
+
+Rex is not in the Arch or Omarchy repos, so `install.sh` does not install it. Its own installer adds
+Superlogical's package repo and signing key to pacman; read it before running it:
+
+```bash
+curl -fsSL https://pkgs.superlogical.com/rex/install.sh -o /tmp/rex-install.sh
+sh /tmp/rex-install.sh --dry-run   # shows what it would do
+sh /tmp/rex-install.sh
+```
+
+Little Arms comes with `--packages`. Skip Rex if you only connect to a server on another machine.
 
 Then set your own git identity:
 

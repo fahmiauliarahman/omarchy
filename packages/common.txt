@@ -52,7 +52,6 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 helium-browser-bin
-herdr
 hyprland
 hyprland-guiutils
 hyprland-preview-share-picker
@@ -71,6 +70,7 @@ libpulse
 libsecret
 libvips
 libyaml
+little-arms
 localsend
 lua51
 luarocks
